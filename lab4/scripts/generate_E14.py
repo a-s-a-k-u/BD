@@ -21,7 +21,7 @@ def generate_payment():
 
             cursor.execute(
                 """
-                INSERT INTO Платеж (id, Статус, Валюта, Сумма, Дата_и_время_платежа, Способ_оплаты, Пользователь_id)
+                INSERT INTO Платеж (id, Статус, Валюта, Сумма, Дата_платежа, Способ_оплаты, Пользователь_id)
                 VALUES (%s, %s, %s, %s, %s, %s, %s);
                 """,
                 (i, status, currency, amount, payment_date, payment_method, user_id)

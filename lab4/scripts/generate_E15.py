@@ -19,11 +19,15 @@ def generate_appointment():
             # id = i
             cursor.execute(
                 """
-                INSERT INTO Запись_на_приём (id, Дата_приема, Время_начала, Время_окончания, Адрес, Пользователь_id, Услуга_id, Заявление_id)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
-                """,
-                (i, appointment_date, start_time, end_time, address, user_id, service_id, application_id)
-            )
+                INSERT INTO Слот_приёма
+                    (id, Дата_приема, Время_начала, Время_окончания, Адрес, Услуга_id, Вместимость)
+                VALUES (%s, %s, %s, %s, %s, %s, 2)
+                """, (i, appointment_date, start_time, end_time, address, service_id))
+            cursor.execute("""
+                INSERT INTO Запись_на_приём
+                    (id, Слот_id, Вместимость, Место, Пользователь_id, Заявление_id)
+                VALUES (%s, %s, 2, 1, %s, %s)
+                """, (i, i, user_id, application_id))
 
         conn.commit()
 

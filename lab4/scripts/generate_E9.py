@@ -16,10 +16,10 @@ def generate_document_version():
 
                 cursor.execute(
                     """
-                    INSERT INTO Версия_документа (id, Документ_id, Содержимое, Дата_и_время_создания, Пользователь_id)
-                    VALUES (%s, %s, %s, %s, %s);
+                    INSERT INTO Версия_документа (id, Документ_id, Заявление_id, Содержимое, Дата_и_время_создания, Пользователь_id)
+                    VALUES (%s, %s, %s, %s, %s, %s);
                     """,
-                    (ver_num, doc_id, content, created_at, user_id)
+                    (ver_num, doc_id, doc_id, content, created_at, user_id)
                 )
 
 

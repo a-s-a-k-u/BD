@@ -22,10 +22,10 @@ def generate_complaint():
 
             cursor.execute(
                 """
-                INSERT INTO Жалоба (id, Номер, Дата_и_время_подачи, Содержание, Тип, Статус, Пользователь_id, Ведомство_id, Заявление_id)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
+                INSERT INTO Жалоба (id, Номер, Дата_и_время_подачи, Содержание, Тип, Статус, Пользователь_id, Ведомство_id, Заявление_id, Срок_рассмотрения)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::date + 30);
                 """,
-                (i, complaint_number, submitted_at, content, complaint_type, status, user_id, department_id, application_id)
+                (i, complaint_number, submitted_at, content, complaint_type, status, user_id, department_id, application_id, submitted_at)
             )
 
 

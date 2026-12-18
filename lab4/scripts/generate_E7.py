@@ -7,7 +7,7 @@ def generate_application():
         conn = psycopg2.connect(**configure)
         cursor = conn.cursor()
 
-        statuses = ["зарегистрировано", "на_проверке", "ожидает_оплаты", "межвед_запрос", "исполнено", "отказано"]
+        statuses = ["На проверке", "Ожидает оплаты", "Межведомственный запрос", "Одобрено"]
 
         app_ids = []
         for i in range(1, 41):
@@ -16,7 +16,7 @@ def generate_application():
             regulation_id = ((i - 1) % 20) + 1
             submitted_at = f"2026-02-{(i % 28) + 1:02d} 10:{i % 60:02d}:00+03"
             request_content = f"Запрос на предоставление государственной услуги по регламенту №{regulation_id}"
-            status = statuses[1 + i % 4]
+            status = statuses[i % 4]
 
 
             cursor.execute(

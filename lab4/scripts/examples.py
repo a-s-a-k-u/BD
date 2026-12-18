@@ -29,11 +29,11 @@ def generate_examples():
                 for n, state in enumerate(states):
                     cur.execute("""
                         INSERT INTO Событие_статуса
-                        (id, Статус_из, Статус_в, Дата_и_время_события, Заявление_id, Ведомство_id, Пользователь_id)
-                        SELECT %s,%s,%s,%s,%s,у.Ведомство_id,1
+                        (id, Статус_из, Статус_в, Дата_и_время_события, Заявление_id, Ведомство_id, Пользователь_id, Срок_исполнения)
+                        SELECT %s,%s,%s,%s,%s,у.Ведомство_id,1,%s::date + р.Срок_проверки_дней
                         FROM Регламент р JOIN Услуга у ON у.id=р.Услуга_id WHERE р.id=%s
                     """, (event_id, states[n-1] if n else None, state,
-                          submitted + timedelta(days=n), i, reg))
+                          submitted + timedelta(days=n), i, submitted + timedelta(days=n), reg))
                     event_id += 1
     finally:
         conn.close()

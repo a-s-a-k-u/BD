@@ -1,3 +1,4 @@
+from check_audit import check_audit
 import random
 from examples import generate_examples
 from importlib import import_module
@@ -22,7 +23,6 @@ generate_accrual_payment = import_module("generate_E13_").generate_accrual_payme
 generate_appointment = import_module("generate_E15").generate_appointment
 generate_complaint = import_module("generate_E16").generate_complaint
 generate_complaint_decision = import_module("generate_E17").generate_complaint_decision
-generate_audit_log = import_module("generate_E18").generate_audit_log
 
 
 def run_all():
@@ -56,7 +56,7 @@ def run_all():
     generate_complaint()               # E16 -> E1, E3, E7
     generate_complaint_decision()      # E17 -> E16, E1
     generate_examples()
-    generate_audit_log()               # E18
+    check_audit()
 
 
 
