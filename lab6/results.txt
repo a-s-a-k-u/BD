@@ -1,0 +1,8 @@
+PR1_TEST  SUCCESS registration: id 81, number ЛР-ЗАЯВ-81, status Подано
+PR1_UNSUCCESS  УСПЕХ: регистрация отклонена: Пользователь -1 не найден
+PR2_TEST  SUCCESS complaint: status Рассмотрена, decisions 1, application unchanged
+PR2_UNSUCCESS  УСПЕХ: завершение отклонено: Жалоба -1 не найдена
+TR1_TEST  SUCCESS payment: row exists, amount 100.00
+TR1_UNSUCCESS  УСПЕХ: распределение отклонено: Превышена сумма начисления: лимит 1500.00
+TR2_TEST  SUCCESS status: исполнено -> Одобрено, event 178
+TR2_UNSUCCESS  УСПЕХ: событие отклонено: Статус_из (НЕВЕРНЫЙ_СТАТУС) не совпадает с текущим статусом заявления (исполнено)
