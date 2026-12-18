@@ -1,13 +1,7 @@
 import psycopg2
 import random
 
-configure = {
-    "dbname": "lab4",
-    "user": "postgres",
-    "password": "1234",
-    "host": "localhost",
-    "port": "5432"
-}
+from connection import configure
 
 def generate_interdept_request():
     try:
@@ -42,6 +36,7 @@ def generate_interdept_request():
         print(f"Error -> {e}")
         if 'conn' in locals():
             conn.rollback()
+        raise
     finally:
         if 'cursor' in locals():
             cursor.close()
