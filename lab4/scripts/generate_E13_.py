@@ -1,5 +1,4 @@
 import psycopg2
-import random
 
 from connection import configure
 
@@ -9,14 +8,14 @@ def generate_accrual_payment():
         cursor = conn.cursor()
 
 
-        amounts = [500.00, 1500.00, 2000.00]
+        amounts = [500.00, 1500.00, 2000.00, 4000.00, 6000.00]
 
         for i in range(1, 31):  # связь E13 - E14
             accrual_id = i
             payment_id = i
-            paid_amount = random.choice(amounts)
+            paid_amount = amounts[i % len(amounts)] / (2 if i % 3 == 1 else 1)
             paid_at = f"2026-02-{(i % 28) + 1:02d} 16:21:00+03"
-            is_closing = (i % 3 != 0)
+            is_closing = (i % 3 != 1)
 
             # PK (Начисление_id, Платёж_id)
             cursor.execute(

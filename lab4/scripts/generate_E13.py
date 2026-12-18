@@ -1,5 +1,4 @@
 import psycopg2
-import random
 
 from connection import configure
 
@@ -9,14 +8,13 @@ def generate_accrual():
         cursor = conn.cursor()
 
         amounts = [500.00, 1500.00, 2000.00, 4000.00, 6000.00]
-        statuses = ["выставлено", "оплачено", "частично_оплачено"]
 
         for i in range(1, 31):
             currency = "RUB"
             basis = f"Госпошлина по заявлению №{i} (УИН 188100772026{i:04d})"
-            amount = random.choice(amounts)
+            amount = amounts[i % len(amounts)]
             accrual_date = f"2026-02-{(i % 28) + 1:02d}"
-            status = random.choice(statuses)
+            status = "частично_оплачено" if i % 3 == 1 else "оплачено"
             application_id = i
             department_id = ((i - 1) % 10) + 1
 

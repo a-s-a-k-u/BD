@@ -13,6 +13,8 @@ def generate_complaint_decision():
 
 
         for i in range(1, 16):
+            if i == 7:  # открытая жалоба для PR2_TEST
+                continue
             decision_type = random.choice(decision_types)
             decision_text = f"Официальное решение комиссии ведомства по жалобе №{i}: {decision_type}"
             decided_at = f"2026-02-{(i % 28) + 1:02d} 19:00:00+03"

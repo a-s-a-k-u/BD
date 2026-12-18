@@ -68,7 +68,7 @@ CREATE TABLE Регламент (
     Срок_действия DATE,
     Статус VARCHAR(20) NOT NULL,
     Услуга_id BIGINT NOT NULL REFERENCES Услуга(id) ON DELETE RESTRICT ON UPDATE CASCADE,
-    UNIQUE (Версия, Услуга_id) 
+    UNIQUE (Версия, Услуга_id)
 );
 
 CREATE TABLE Требование_регламента (

@@ -1,5 +1,4 @@
 import psycopg2
-import random
 
 from connection import configure
 
@@ -17,7 +16,7 @@ def generate_application():
             regulation_id = ((i - 1) % 20) + 1
             submitted_at = f"2026-02-{(i % 28) + 1:02d} 10:{i % 60:02d}:00+03"
             request_content = f"Запрос на предоставление государственной услуги по регламенту №{regulation_id}"
-            status = random.choice(statuses)
+            status = statuses[1 + i % 4]
 
 
             cursor.execute(

@@ -9,7 +9,6 @@ def generate_regulation():
         cursor = conn.cursor()
 
         durations = [5, 10, 15, 30]
-        statuses = ["действующий", "проект"]
         reg_counter = 1
 
         for service_id in range(1, 21):  #Для каждой из 20 услуг
@@ -18,7 +17,7 @@ def generate_regulation():
             approval_date = f"2025-01-{(service_id % 28) + 1:02d}"
             duration_days = random.choice(durations)
             expiry_date = "2027-12-31"
-            status = random.choice(statuses)
+            status = "действующий"
 
             #id = reg_counter
             cursor.execute(

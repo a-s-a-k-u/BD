@@ -9,14 +9,13 @@ def generate_complaint():
         cursor = conn.cursor()
 
         types = ["Нарушение сроков", "Неправомерный отказ", "Требование лишних документов", "Технический сбой"]
-        statuses = ["зарегистрирована", "на_рассмотрении", "удовлетворена", "отклонена"]
 
         for i in range(1, 16):
             complaint_number = f"CMP-2026-{i:04d}"
             submitted_at = f"2026-02-{(i % 28) + 1:02d} 17:00:00+03"
             content = f"Досудебная жалоба №{i} на нарушение регламента предоставления услуги"
             complaint_type = random.choice(types)
-            status = random.choice(statuses)
+            status = "на_рассмотрении" if i == 7 else "Рассмотрена"
             user_id = ((i - 1) % 50) + 1
             department_id = ((i - 1) % 10) + 1
             application_id = i

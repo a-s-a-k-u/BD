@@ -1,5 +1,4 @@
 import psycopg2
-import random
 
 from connection import configure
 

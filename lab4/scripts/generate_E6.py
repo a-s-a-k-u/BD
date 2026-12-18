@@ -1,5 +1,4 @@
 import psycopg2
-import random
 
 from connection import configure
 
@@ -12,8 +11,8 @@ def generate_regulation_requirement():
         for reg_id in range(1, 21):      #Для каждого из 20 регламентов
             for req_id in range(1, 4):   #По 3 требования внутри каждого регламента
                 name = f"Требование п.{req_id} регламента №{reg_id}"
-                description = f"Обязательное предоставление документа по пункту {req_id}"
-                is_mandatory = (req_id <= 2)
+                description = f"Предоставление документа по пункту {req_id}"
+                is_mandatory = reg_id != 3 and req_id <= 2
 
                 # Явно передаем составной ключ (id = req_id, Регламент_id = reg_id)
                 cursor.execute(

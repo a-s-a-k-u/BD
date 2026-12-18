@@ -1,3 +1,5 @@
+import random
+from examples import generate_examples
 from importlib import import_module
 
 
@@ -24,6 +26,7 @@ generate_audit_log = import_module("generate_E18").generate_audit_log
 
 
 def run_all():
+    random.seed(88)
 
     create_tables()
 
@@ -52,6 +55,7 @@ def run_all():
     generate_appointment()             # E15 -> E1, E4, E7
     generate_complaint()               # E16 -> E1, E3, E7
     generate_complaint_decision()      # E17 -> E16, E1
+    generate_examples()
     generate_audit_log()               # E18
 
 
