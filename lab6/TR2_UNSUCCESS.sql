@@ -9,10 +9,10 @@ BEGIN
     SELECT (SELECT coalesce(max(id),0)+1 FROM "Событие_статуса"),
            'НЕВЕРНЫЙ_СТАТУС','Одобрено',
            greatest(now(),с."Дата_и_время_события"+interval '1 second'),
-           с."Срок_исполнения",15,с."Ведомство_id",с."Пользователь_id"
-    FROM "Событие_статуса" с WHERE с."Заявление_id"=15
+           с."Срок_исполнения",16,с."Ведомство_id",с."Пользователь_id"
+    FROM "Событие_статуса" с WHERE с."Заявление_id"=16
     ORDER BY с."Дата_и_время_события" DESC,с.id DESC LIMIT 1;
-    IF NOT FOUND THEN RAISE EXCEPTION 'Нет истории заявления 15'; END IF;
+    IF NOT FOUND THEN RAISE EXCEPTION 'Нет истории заявления 16'; END IF;
     прошла := true;
   EXCEPTION WHEN OTHERS THEN
     GET STACKED DIAGNOSTICS причина = MESSAGE_TEXT;
